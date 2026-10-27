@@ -116,11 +116,12 @@ export class TaskFormModalComponent implements OnInit {
       // Si estamos editando, le devolvemos también el ID para saber cuál actualizar
       const tarea = {
         ...this.miTarea.value,
-       id: tareaEditada ? this.tareaSeleccionada.id : null,
+       id: tareaEditada ? this.tareaSeleccionada.id : crypto.randomUUID(),
 
-      fechaCreacion: tareaEditada ? this.tareaSeleccionada.fechaCreacion : this.miTarea.value.fechaCreacion,// mantener dato de tarea
+      // Mantener dato de tarea
+      fechaCreacion: tareaEditada ? this.tareaSeleccionada.fechaCreacion : (this.miTarea.value.fechaCreacion || new Date()),
 
-      // CRÍTICO: La fecha de actualización siempre se renueva al momento exacto del guardado.
+      // Se renueva la fecha de actualización al momento exacto del guardado
       fechaActualizacion: new Date()
       };
 

@@ -1,0 +1,6 @@
+/* Cambiamos de color a la barra de progreso del Doing */
+
+ion-progress-bar.barra-progreso {
+    --progress-background: #ffc409; // para la barra de progreso
+    --background: #e5e7eb; // para el fondo de la pista
+}

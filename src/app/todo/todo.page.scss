@@ -121,7 +121,7 @@
             }
         }
     }
-
+    
     .contenedor-progreso {
         margin-top: 16px;
         .cabecera-progreso {
@@ -143,10 +143,12 @@
         .barra-progreso {
             height: 6px;
             border-radius: 4px; // Bordes redondeados modernos
+            --progress-background: #e5e7eb; // para la barra de progreso
+            --background: #e5e7eb; // para el fondo de la pista
         }
     }
     /* Menú para las opciones editar, eliminar y ver detalles */
-
+    
     .menu-opciones {
         .opcion-editar {
             color: #2563eb;
@@ -159,7 +161,7 @@
         }
     }
     /* Estructura del formulario modal */
-
+    
     ion-modal.modal-confirmacion-eliminar {
         --width: 330px;
         --height: auto;
@@ -174,7 +176,7 @@
             text-align: center;
         }
     }
-
+    
     .icono-cabecera {
         display: flex;
         align-items: center;
@@ -189,20 +191,20 @@
             font-size: 32px;
         }
     }
-
+    
     .titulo-modal {
         font-size: 20px;
         font-weight: 700;
         color: #111827;
         margin: 0 0 8px 0;
     }
-
+    
     .subtitulo-modal {
         font-size: 13.5px;
         color: #6b7280;
         margin: 0 0 6px 0;
     }
-
+    
     .mensaje-confirmacion {
         font-size: 13.5px;
         color: #4b5563;
@@ -214,13 +216,13 @@
         }
     }
     /* Para poner los botones en horizontal */
-
+    
     .acciones-modal {
         display: flex;
         gap: 12px;
         width: 100%;
     }
-
+    
     .boton-cancelar,
     .boton-eliminar {
         flex: 1;
@@ -230,15 +232,31 @@
         font-weight: 600;
         cursor: pointer;
     }
-
+    
     .boton-cancelar {
         color: #374151;
         border: 1px solid #d1d5db;
         background: #ffffff;
     }
-
+    
     .boton-eliminar {
         color: #ffffff;
         border: none;
         background: #ef4444;
+    }
+    /* Estructura del formulario modal de las opciones para mover la tarea */
+    
+    ion-modal.modal-mover-tarea {
+        --width: 330px;
+        --height: auto;
+        --border-radius: 20px;
+        --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+        /*.contenedor-modal {
+            padding: 24px 20px 20px 20px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }*/
     }

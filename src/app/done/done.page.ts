@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { IonHeader } from "@ionic/angular/standalone";
 import { ExploreContainerComponentModule } from '../explore-container/explore-container.module';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
+import { TaskService } from '../core/services/task.service';
 
 @Component({
   standalone: true,
@@ -13,10 +13,25 @@ import { FormsModule } from '@angular/forms';
   imports: [IonicModule, CommonModule, FormsModule, ExploreContainerComponentModule],
 })
 export class DonePage implements OnInit {
+  listaTareas: any[] = [];
 
-  constructor() { }
+  constructor(private taskService: TaskService) { }
 
   ngOnInit() {
+    console.info("Parte Done de la aplicación");
   }
 
+  /* Ejecutamos automáticamente para la pestaña "Completada" */
+  ionViewWillEnter() {
+    this.mostrarTareas();
+  }
+
+  /* Mostramos las tareas en la pestaña Done */
+  mostrarTareas() {
+    const tareas = this.taskService.obtenerTareas() || [];
+
+    this.listaTareas = tareas.filter(
+      (tarea: any) => tarea.estado === 'Done' || tarea.estado === 'Completada'
+    );
+  }
 }

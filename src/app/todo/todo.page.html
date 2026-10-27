@@ -42,7 +42,7 @@
                     </div>
 
                     <!-- Botón del menú movido arriba a la derecha con ID dinámico -->
-                    <ion-button fill="clear" class="boton-accion-rapida">
+                    <ion-button fill="clear" class="boton-accion-rapida" (click)="modalMoverTarea(tarea)">
                         <ion-icon name="arrow-forward-circle"></ion-icon>
                     </ion-button>
                 </div>
@@ -59,7 +59,7 @@
                 <ion-content>
                     <!-- Visualización del menú de opciones editar, eliminar y ver detalles -->
                     <ion-list lines="none" class="menu-opciones">
-                        <ion-item button="true" (click)="editarTarea(tarea)">
+                        <ion-item button="true" (click)="ejecutarEditarTarea(tarea)">
                             <ion-icon name="create-outline" class="opcion-editar" slot="start"></ion-icon>Editar</ion-item>
                         <ion-item button="true" (click)="modalEliminaTarea(tarea)">
                             <ion-icon name="trash-outline" class="opcion-eliminar" slot="start" color="danger"></ion-icon>Eliminar</ion-item>
@@ -112,11 +112,11 @@
             <!-- Visualización de estado y barra de progreso -->
             <div class="contenedor-progreso">
                 <div class="cabecera-progreso">
-                    <span class="estado">{{ tarea.estado }}</span>
-                    <span class="porcentaje">{{ tarea.progreso }}%</span>
+                    <span class="estado">{{ tarea.estado || 'ToDo' }}</span>
+                    <span class="porcentaje">{{ tarea.progreso || 0 }}%</span>
                 </div>
                 <!-- ion-progress-bar requiere un valor entre 0 y 1, por eso se divide entre 100 -->
-                <ion-progress-bar [value]="tarea.progreso / 100" class="barra-progreso"></ion-progress-bar>
+                <ion-progress-bar [value]="(tarea.progreso || 0) / 100" class="barra-progreso"></ion-progress-bar>
             </div>
 
             <div class="pie-tarjeta-acciones">
@@ -125,9 +125,6 @@
                 </ion-button>
             </div>
         </ion-card-content>
-
-        <!-- Llamamos al componente de Ver Detalles -->
-        <app-task-details-modal [modalDetalles]="mostrarModalDetalles" [tareaSeleccionada]="tareaActual" (mostrarTareas)="mostrarModalDetalles = false" *ngIf="indice"></app-task-details-modal>
     </ion-card>
 
     <!-- Botón con icono + de abajo a la derecha -->
@@ -157,5 +154,26 @@
         </ng-template>
     </ion-modal>
 
-    <app-explore-container name="Lista de tareas"></app-explore-container>
+    <!------ Modal de opciones para mover una tarea ------>
+    <ion-modal [isOpen]="modalOpcionesMoverTarea" class="modal-mover-tarea" (didDismiss)="cancelarMoverTarea()">
+        <ng-template>
+            <strong>Mover tarea a...</strong>
+            <ion-list>
+                <ion-item button="true" (click)="cambioEstado('Doing')">
+                    <ion-icon src="assets/icon/estado-en-proceso.svg" slot="start"></ion-icon>
+                    <ion-text>En proceso</ion-text>
+                </ion-item>
+                <ion-item button="true" (click)="cambioEstado('Done')">
+                    <ion-icon src="assets/icon/estado-completada.svg" slot="start"></ion-icon>
+                    <ion-text>Completada</ion-text>
+                </ion-item>
+                <ion-item button="true" (click)="cancelarMoverTarea()">
+                    <ion-icon src="assets/icon/accion-cancelar.svg" slot="start"></ion-icon>
+                    <ion-text>Cancelar</ion-text>
+                </ion-item>
+            </ion-list>
+        </ng-template>
+    </ion-modal>
+
+    <app-explore-container name="Lista de tareas "></app-explore-container>
 </ion-content>

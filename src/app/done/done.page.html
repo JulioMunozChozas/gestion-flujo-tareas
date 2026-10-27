@@ -35,5 +35,101 @@
         </ion-toolbar>
     </ion-header>
 
-    <app-explore-container name="Tareas completadas"></app-explore-container>
+    <!-- Aquí se muestran las tareas que añadimos a la parte de ToDo -->
+    <ion-card class="tarea" *ngFor="let tarea of listaTareas; let indice = index">
+        <ion-card-header>
+            <ion-card-title>
+                <div class="cabecera-tarea">
+                    <div class="titulo-contenedor">
+                        <span [class.indicador-prioridad-alta]="tarea.prioridad === 'alta'" [class.indicador-prioridad-media]="tarea.prioridad === 'media'" [class.indicador-prioridad-baja]="tarea.prioridad === 'baja'"></span>
+                        <h2 class="titulo-tarea">{{ tarea.nombre }}</h2>
+                    </div>
+
+                    <!-- Botón del menú movido arriba a la derecha con ID dinámico -->
+                    <ion-button fill="clear" class="boton-accion-rapida">
+                        <ion-icon name="arrow-forward-circle"></ion-icon>
+                    </ion-button>
+                </div>
+            </ion-card-title>
+
+            <ion-card-subtitle>
+                {{ tarea.descripcion }}
+            </ion-card-subtitle>
+        </ion-card-header>
+
+        <!-- Popover con trigger dinámico enlazado al botón de arriba -->
+        <ion-popover [trigger]="'menu-tarea-' + indice" trigger-action="click" dismiss-on-select="true">
+            <ng-template>
+                <ion-content>
+                    <!-- Visualización del menú de opciones editar, eliminar y ver detalles -->
+                    <ion-list lines="none" class="menu-opciones">
+                        <ion-item button="true">
+                            <ion-icon name="create-outline" class="opcion-editar" slot="start"></ion-icon>Editar</ion-item>
+                        <ion-item button="true">
+                            <ion-icon name="trash-outline" class="opcion-eliminar" slot="start" color="danger"></ion-icon>Eliminar</ion-item>
+                        <ion-item button="true">
+                            <ion-icon name="eye-outline" class="opcion-detalles" slot="start"></ion-icon>Ver detalles</ion-item>
+                    </ion-list>
+                </ion-content>
+            </ng-template>
+        </ion-popover>
+
+        <ion-card-content>
+            <!-- Elemento propio de Ionic que envuelve los datos de la tarea: ion-grid -->
+            <ion-grid>
+                <!-- Mostramos todas las tareas -->
+                <ion-row>
+                    <!-- Columna que muestra la fecha inicial de la tarea -->
+                    <ion-col size="4">
+                        <ion-icon name="calendar-outline" class="icono-tarea color-fecha-limite"></ion-icon>
+                        <div class="fecha-limite">
+                            <p>{{ tarea.fechaLimite | date:'dd/MM/yyyy' }}</p>
+                            <p>Fecha límite</p>
+                        </div>
+                    </ion-col>
+                    <!-- Columna que muestra el tipo de prioridad de la tarea -->
+                    <ion-col size="4">
+                        <ion-icon name="flag" class="icono-tarea" [class.color-prioridad-alta]="tarea.prioridad === 'alta'" [class.color-prioridad-media]="tarea.prioridad === 'media'" [class.color-prioridad-baja]="tarea.prioridad === 'baja'"></ion-icon>
+                        <div class="tipo-prioridad">
+                            <p>{{ tarea.prioridad }}</p>
+                            <p>Prioridad</p>
+                        </div>
+                    </ion-col>
+                    <!-- Columna que muestra el tipo de categoría de la tarea -->
+                    <ion-col size="4">
+                        <div class="icono-tarea">
+                            <ion-icon *ngIf="tarea.categoria === 'trabajo'" name="briefcase" class="color-categoria-trabajo"></ion-icon>
+                            <ion-icon *ngIf="tarea.categoria === 'estudios'" name="school" class="color-categoria-estudios"></ion-icon>
+                            <ion-icon *ngIf="tarea.categoria === 'personal'" name="home" class="color-categoria-personal"></ion-icon>
+                            <ion-icon *ngIf="tarea.categoria === 'compras'" name="cart" class="color-categoria-compras"></ion-icon>
+                            <ion-icon *ngIf="tarea.categoria === 'otros'" src="assets/icon/otros.svg" class="color-categoria-otros"></ion-icon>
+                        </div>
+
+                        <div class="tipo-categoria">
+                            <p>{{ tarea.categoria }}</p>
+                            <p>Categoría</p>
+                        </div>
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+
+            <!-- Visualización de estado y barra de progreso -->
+            <div class="contenedor-progreso">
+                <div class="cabecera-progreso">
+                    <span class="estado">{{ tarea.estado || 'ToDo' }}</span>
+                    <span class="porcentaje">{{ tarea.progreso || 0 }}%</span>
+                </div>
+                <!-- ion-progress-bar requiere un valor entre 0 y 1, por eso se divide entre 100 -->
+                <ion-progress-bar [value]="(tarea.progreso || 0) / 100" class="barra-progreso"></ion-progress-bar>
+            </div>
+
+            <div class="pie-tarjeta-acciones">
+                <ion-button [id]="'menu-tarea-' + indice" fill="clear" class="boton-menu">
+                    <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+                </ion-button>
+            </div>
+        </ion-card-content>
+    </ion-card>
+
+    <app-explore-container name=" Tareas completadas "></app-explore-container>
 </ion-content>
