@@ -155,23 +155,32 @@
     </ion-modal>
 
     <!------ Modal de opciones para mover una tarea ------>
-    <ion-modal [isOpen]="modalOpcionesMoverTarea" class="modal-mover-tarea" (didDismiss)="cancelarMoverTarea()">
+    <ion-modal class="modal-mover-tarea" [isOpen]="modalOpcionesMoverTarea" (didDismiss)="cancelarMoverTarea()">
         <ng-template>
-            <strong>Mover tarea a...</strong>
-            <ion-list>
-                <ion-item button="true" (click)="cambioEstado('Doing')">
-                    <ion-icon src="assets/icon/estado-en-proceso.svg" slot="start"></ion-icon>
-                    <ion-text>En proceso</ion-text>
-                </ion-item>
-                <ion-item button="true" (click)="cambioEstado('Done')">
-                    <ion-icon src="assets/icon/estado-completada.svg" slot="start"></ion-icon>
-                    <ion-text>Completada</ion-text>
-                </ion-item>
-                <ion-item button="true" (click)="cancelarMoverTarea()">
-                    <ion-icon src="assets/icon/accion-cancelar.svg" slot="start"></ion-icon>
-                    <ion-text>Cancelar</ion-text>
-                </ion-item>
-            </ion-list>
+            <ion-content class="ion-padding">
+                <div class="cambiar-estado-tarea">
+                    <div>
+                        <h2>Mover tarea a...</h2>
+
+                        <div class="opciones-contenedor">
+                            <div class="accion-tarea estado-en-proceso" (click)="cambioEstado('Doing')">
+                                <img src="assets/icon/estado-en-proceso.svg" alt="En proceso">
+                                <span>En proceso</span>
+                            </div>
+
+                            <div class="accion-tarea estado-realizado" (click)="cambioEstado('Done')">
+                                <img src="assets/icon/estado-completada.svg" alt="Completada">
+                                <span>Completada</span>
+                            </div>
+
+                            <div class="accion-tarea cancelar" (click)="cancelarMoverTarea()">
+                                <img src="assets/icon/accion-cancelar.svg" alt="Cancelar">
+                                <span>Cancelar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ion-content>
         </ng-template>
     </ion-modal>
 

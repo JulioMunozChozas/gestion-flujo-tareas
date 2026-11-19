@@ -121,7 +121,7 @@
             }
         }
     }
-    
+
     .contenedor-progreso {
         margin-top: 16px;
         .cabecera-progreso {
@@ -148,7 +148,7 @@
         }
     }
     /* Menú para las opciones editar, eliminar y ver detalles */
-    
+
     .menu-opciones {
         .opcion-editar {
             color: #2563eb;
@@ -161,7 +161,7 @@
         }
     }
     /* Estructura del formulario modal */
-    
+
     ion-modal.modal-confirmacion-eliminar {
         --width: 330px;
         --height: auto;
@@ -176,7 +176,7 @@
             text-align: center;
         }
     }
-    
+
     .icono-cabecera {
         display: flex;
         align-items: center;
@@ -191,20 +191,20 @@
             font-size: 32px;
         }
     }
-    
+
     .titulo-modal {
         font-size: 20px;
         font-weight: 700;
         color: #111827;
         margin: 0 0 8px 0;
     }
-    
+
     .subtitulo-modal {
         font-size: 13.5px;
         color: #6b7280;
         margin: 0 0 6px 0;
     }
-    
+
     .mensaje-confirmacion {
         font-size: 13.5px;
         color: #4b5563;
@@ -216,13 +216,13 @@
         }
     }
     /* Para poner los botones en horizontal */
-    
+
     .acciones-modal {
         display: flex;
         gap: 12px;
         width: 100%;
     }
-    
+
     .boton-cancelar,
     .boton-eliminar {
         flex: 1;
@@ -232,31 +232,87 @@
         font-weight: 600;
         cursor: pointer;
     }
-    
+
     .boton-cancelar {
         color: #374151;
         border: 1px solid #d1d5db;
         background: #ffffff;
     }
-    
+
     .boton-eliminar {
         color: #ffffff;
         border: none;
         background: #ef4444;
     }
-    /* Estructura del formulario modal de las opciones para mover la tarea */
-    
+    /* Modal de mover tarea, con las opciones de en progreso, realizado y cancelar */
+
     ion-modal.modal-mover-tarea {
-        --width: 330px;
-        --height: auto;
-        --border-radius: 20px;
-        --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
-        /*.contenedor-modal {
-            padding: 24px 20px 20px 20px;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }*/
+        --height: 320px;
+        --width: 92%;
+        --max-width: 400px;
+        --border-radius: 16px;
+        color: #1e293b;
+    }
+
+    .cambiar-estado-tarea {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .opciones-contenedor {
+        display: flex;
+        flex-direction: column;
+        margin-top: 16px;
+        gap: 12px;
+    }
+
+    .accion-tarea {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 20px;
+        border-radius: 14px;
+        cursor: pointer;
+        img {
+            width: 26px;
+            height: 26px;
+            object-fit: contain;
+        }
+        span {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+
+    .accion-tarea.estado-en-proceso {
+        background-color: #f8fafc;
+        border: 1.5px solid #cbd5e1;
+        box-shadow: 0 4px 12px #00000008;
+        span {
+            color: #1e293b;
+        }
+    }
+
+    .accion-tarea.estado-realizado {
+        background-color: #f0fdf4;
+        border: 1.5px solid #bbf7d0;
+        box-shadow: 0 4px 12px #22c55e0a;
+        span {
+            color: #166534;
+        }
+    }
+
+    .accion-tarea.cancelar {
+        background-color: #fff1f2;
+        border: 1.5px solid #fecdd3;
+        box-shadow: 0 4px 12px #e11d480a;
+        margin-top: auto;
+        span {
+            color: #9f1239;
+        }
     }

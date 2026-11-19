@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-  <circle cx="12" cy="12" r="10.5" fill="#E2E8F0" />
-  <path d="M9 9L15 15M15 9L9 15" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <!-- Círculo exterior e interior rosa claro -->
+  <circle cx="12" cy="12" r="9.25" fill="#fecdd3" stroke="#e11d48" stroke-width="1.5" />
+  <!-- Aspa (X) roja interior -->
+  <path d="M9 9L15 15M15 9L9 15" stroke="#9f1239" stroke-width="2" stroke-linecap="round" />
 </svg>

@@ -1,4 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-  <circle cx="12" cy="12" r="10.5" fill="#8898AA" />
-  <rect x="9.5" y="7.5" width="5" height="9" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 85" width="88" height="85" fill="none" role="img" aria-label="Estado en proceso">
+  <defs>
+    <linearGradient id="progreso" x1="17" y1="18" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B91E8"/>
+      <stop offset="1" stop-color="#3975CC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anillo de fondo -->
+  <circle cx="44" cy="42.5" r="31" stroke="#C9D9F6" stroke-width="7.5"/>
+
+  <!-- Progreso circular: aproximadamente el 75 % -->
+  <circle cx="44" cy="42.5" r="31"
+          stroke="url(#progreso)"
+          stroke-width="7.5"
+          stroke-linecap="round"
+          stroke-dasharray="146.1 48.7"
+          transform="rotate(-90 44 42.5)"/>
+
+  <!-- Número central -->
+  <text x="44" y="52"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="29"
+        font-weight="700"
+        fill="#3975CC">1</text>
 </svg>
