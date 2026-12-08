@@ -4,13 +4,14 @@ import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TaskService } from '../core/services/task.service';
+import { TaskLayoutComponent } from '../task-layout/task-layout.component';
 
 @Component({
   standalone: true,
   selector: 'app-doing',
   templateUrl: './doing.page.html',
   styleUrls: ['./doing.page.scss'],
-  imports: [IonicModule, CommonModule, FormsModule, ExploreContainerComponentModule],
+  imports: [IonicModule, CommonModule, FormsModule, ExploreContainerComponentModule, TaskLayoutComponent],
 })
 export class DoingPage implements OnInit {
   listaTareas: any[] = [];
@@ -29,7 +30,7 @@ export class DoingPage implements OnInit {
   /* Mostramos las tareas en la pestaña Doing */
   mostrarTareas() {
     const tareas = this.taskService.obtenerTareas() || [];
-    
+
     this.listaTareas = tareas.filter(
       (tarea: any) => tarea.estado === 'Doing' || tarea.estado === 'En proceso'
     );

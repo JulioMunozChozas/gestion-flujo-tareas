@@ -4,13 +4,14 @@ import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { TaskService } from '../core/services/task.service';
+import { TaskLayoutComponent } from '../task-layout/task-layout.component';
 
 @Component({
   standalone: true,
   selector: 'app-done',
   templateUrl: './done.page.html',
   styleUrls: ['./done.page.scss'],
-  imports: [IonicModule, CommonModule, FormsModule, ExploreContainerComponentModule],
+  imports: [IonicModule, CommonModule, FormsModule, ExploreContainerComponentModule, TaskLayoutComponent],
 })
 export class DonePage implements OnInit {
   listaTareas: any[] = [];
