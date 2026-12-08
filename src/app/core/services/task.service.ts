@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EventEmitter, Injectable } from '@angular/core';
 
 export interface Tarea {
   id: number | string;
@@ -24,10 +24,25 @@ export class TaskService {
   // Variable para el diseño del modal de las opciones para mover la tarea
   modalOpcionesMoverTarea = false;
 
+  // Avisa a ToDo cuando se añade una tarea
+  nuevaTarea = new EventEmitter<void>();
+
+
+
+  /* Carga solo las tareas cuyo estado sea 'ToDo' o sin haberle asignado ningún estado anteriormente */
+  mostrarTareas() {
+    const tareas = this.obtenerTareas() || [];
+
+    // Filtramos las tareas pendientes para mostrarlas en la vista
+    return tareas.filter(
+      (tarea: any) => !tarea.estado || tarea.estado === 'ToDo'|| tarea.estado === 'Pendiente'
+    );
+  }
+
 
   /* Mostramos todas las tareas */
   obtenerTareas(): any[] {
-    console.log("Tarea recibida: "+this.listaTareas);
+    console.log("Tareas mostradas:", this.listaTareas); // comprobación en forma de mensaje por consola
     return this.listaTareas;
   }
 
@@ -39,6 +54,9 @@ export class TaskService {
 
     this.listaTareas.push(nuevaTarea);
     console.log("Tarea " + nuevaTarea.nombre + " añadida correctamente (en servicio)");
+
+    // Avisa de que hay tarea nueva para actualizar la vista
+    this.nuevaTarea.emit();
   }
 
   /* Editamos la tarea seleccionada a través de servicio */

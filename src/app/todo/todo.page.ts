@@ -9,13 +9,14 @@ import { addIcons } from 'ionicons';
 import { createOutline, trashOutline, eyeOutline } from 'ionicons/icons';
 // Para llamar al servicio a la hora de mover la Tarea a Doing o a Done, y al objeto Tarea
 import { TaskService, Tarea } from '../core/services/task.service';
+import { TaskLayoutComponent } from '../task-layout/task-layout.component';
 
 @Component({
   standalone: true,
   selector: 'app-todo',
   templateUrl: './todo.page.html',
   styleUrls: ['./todo.page.scss'],
-  imports: [IonicModule, CommonModule, FormsModule, ExploreContainerComponentModule, TaskDetailsModalComponent],
+  imports: [IonicModule, CommonModule, FormsModule, ExploreContainerComponentModule, TaskDetailsModalComponent, TaskLayoutComponent],
   encapsulation: ViewEncapsulation.None // Permite que los estilos de este archivo salgan al DOM global
 })
 export class TodoPage implements OnInit {
@@ -25,7 +26,6 @@ export class TodoPage implements OnInit {
   // Variables para el diseño del mensaje de confirmación
   modalConfirmacionEliminar = false;
   tareaSeleccionada: any = null;
-  router: any;
   mostrarModalDetalles = false;
   tareaActual: any = null;
   // Variables para el diseño del modal de las opciones para mover la tarea
@@ -42,31 +42,17 @@ export class TodoPage implements OnInit {
   }
 
   ngOnInit() {
-    this.mostrarTareas();
-  }
+    this.cargarTareas();// recogemos las tareas aquí
 
-  ionViewWillEnter() {
-    this.mostrarTareas();
-  }
-
-  async modalCreaTareas() {
-     const modalTask = await this.modalTaskController.create({
-      component: TaskFormModalComponent,
-      cssClass: 'task-form-modal.component.scss'
+    // Escucha cuando se añade una nueva tarea para refrescar la lista
+    this.taskService.nuevaTarea.subscribe(() => {
+      this.cargarTareas();
     });
+  }
 
-    await modalTask.present();
-
-    // Recogemos la tarea cuando el usuario pulsa "Añadir Tarea"
-    const { data, role } = await modalTask.onWillDismiss();
-
-    if (role === 'confirm' && data) {
-      // Guardamos en la instancia central del servicio
-      this.taskService.aniadirTarea(data);
-
-      // Volvemos a mostrar todas las tareas refrescando la vista
-      this.mostrarTareas();
-    }
+  cargarTareas() {
+    // Mostramos todas las tareas desde el servicio
+    this.listaTareas = this.taskService.mostrarTareas();
   }
 
   aniadirTareas(NuevaTarea: any) {
@@ -79,7 +65,7 @@ export class TodoPage implements OnInit {
 
     // Registramos en el servicio central y refrescamos la vista
     this.taskService.aniadirTarea(NuevaTarea);
-    this.mostrarTareas();
+    this.taskService.mostrarTareas();
   }
 
 
@@ -143,12 +129,6 @@ export class TodoPage implements OnInit {
       await detallesTarea.present();
   }
 
-  eliminarTareas() {
-    console.warn("Has seleccionado la opción de limpiar historial de tareas");
-    this.taskService.limpiarHistorialTareas();
-  }
-
-
   /* Métodos para las opciones de mover la tarea de ToDo a Doing, Done o Cancelar */
 
   modalMoverTarea(tareaActualSeleccionada: any) {
@@ -175,7 +155,7 @@ export class TodoPage implements OnInit {
 
       // Notificamos al servicio y refrescamos la vista ToDo
       this.taskService.editarTarea(this.tareaSeleccionada);
-      this.mostrarTareas();
+      this.taskService.mostrarTareas();
     }
 
     // Cerra el modal/popover de mover
@@ -203,18 +183,5 @@ export class TodoPage implements OnInit {
 
     let progreso = Math.min(Math.max(porcentaje, 1), 99);
     return progreso; // devolvemos el valor del porcentaje de barra de progreso
-  }
-
-
-  /* Carga solo las tareas cuyo estado sea 'ToDo' o sin haberle asignado ningún estado anteriormente */
-  mostrarTareas() {
-    const tareas = this.taskService.obtenerTareas() || [];
-
-    // Filtramos las tareas pendientes para mostrarlas en la vista
-    this.listaTareas = tareas.filter(
-      (tarea: any) => !tarea.estado || tarea.estado === 'ToDo'|| tarea.estado === 'Pendiente'
-    );
-
-    console.log("Tareas cargadas en ToDo:", this.listaTareas); // comprobación en forma de mensaje por consola
   }
 }
